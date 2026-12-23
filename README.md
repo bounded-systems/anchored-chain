@@ -16,7 +16,7 @@ separately in
 ## Install
 
 ```sh
-npm install @bounded-systems/anchored-chain @bounded-systems/cas
+npx jsr add @bounded-systems/anchored-chain @bounded-systems/cas
 ```
 
 ## Usage
