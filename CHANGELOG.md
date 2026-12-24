@@ -1,5 +1,12 @@
 # @bounded-systems/anchored-chain
 
+## 0.2.2
+
+### Patch Changes
+
+- 0929e75: Document the full public API. No change to the API or to behaviour.
+- 2bca26f: Pin `@bounded-systems/cas` to `^0.1.2`.
+
 ## 0.2.1
 
 ### Patch Changes
