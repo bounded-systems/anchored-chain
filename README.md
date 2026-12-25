@@ -38,10 +38,12 @@ const ref = digestManifest(manifest);
 // Sign it as an in-toto statement inside a DSSE envelope.
 const keypair = generateEd25519Keypair();
 const statement = manifestToStatement(manifest);
-const envelope = await assembleEnvelope(statement, ed25519Signer(keypair));
+const { envelope, pae } = assembleEnvelope(statement);
+const signer = ed25519Signer(keypair.privateKey, keypair.keyid);
+const signed = { ...envelope, signatures: [await signer.sign(pae)] };
 
 // Verify against a store-backed capability.
-const verdict = await validateDerivation(derivation, {
+const verdict = await validateDerivation(ref, store.derivations, registry, {
   verifier: ed25519Verifier(keypair.publicKey),
 });
 ```
